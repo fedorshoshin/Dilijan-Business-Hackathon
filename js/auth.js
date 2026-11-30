@@ -31,7 +31,7 @@ Havak.auth = (function () {
   var DONATIONS_ON = false;
 
   var ROLES = [
-    { key: 'reporter', label: 'Report polluted spots', hint: 'You find them and photograph them' },
+    { key: 'reporter', label: 'Report polluted spots', hint: 'You find them and photograph them. Our team approves new reporters first.' },
     { key: 'cleaner',  label: 'Clean them up',         hint: 'You claim jobs and get paid for them' },
     { key: 'donor',    label: 'Fund the work',         hint: 'You pay for cleanups and see where it went' }
   ].filter(function (role) { return DONATIONS_ON || role.key !== 'donor'; });
@@ -212,6 +212,13 @@ Havak.auth = (function () {
     return !!u && offered(role) && (u.roles || []).indexOf(role) !== -1;
   }
 
+  /* Asked for, waiting for our team: the server files a request instead of
+     granting the role (APPROVAL_ROLES in the API) and says so in pendingRoles. */
+  function isPending(role, user) {
+    var u = user || me;
+    return !!u && !hasRole(role, u) && (u.pendingRoles || []).indexOf(role) !== -1;
+  }
+
   /* Resolves false when it would remove the last role — an account with no
      roles has no tabs and nowhere to land, so the profile screen blocks it. */
   function setRole(role, on) {
@@ -274,6 +281,7 @@ Havak.auth = (function () {
     confirmEmail: confirmEmail,
 
     hasRole: hasRole,
+    isPending: isPending,
     setRole: setRole,
 
     setPicture: setPicture,

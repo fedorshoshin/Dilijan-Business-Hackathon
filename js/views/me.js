@@ -167,9 +167,11 @@ Havak.views = Havak.views || {};
     /* --- role toggles: these add and remove tabs live --- */
     var roleRows = auth.ROLES.map(function (role) {
       var on = auth.hasRole(role.key, user);
+      var pending = auth.isPending(role.key, user);
       var box = el('input', {
         type: 'checkbox',
         checked: on ? true : null,
+        disabled: pending ? true : null,
         onchange: function () {
           var wanted = box.checked;
           box.disabled = true;
@@ -181,7 +183,9 @@ Havak.views = Havak.views || {};
               return;
             }
             Havak.shell.syncTabs();
-            ui.toast(wanted ? role.label + ' turned on' : role.label + ' turned off');
+            ui.toast(wanted && auth.isPending(role.key)
+              ? 'Asked. You can report as soon as our team approves it.'
+              : wanted ? role.label + ' turned on' : role.label + ' turned off');
             Havak.router.render();
           });
         }
@@ -190,7 +194,7 @@ Havak.views = Havak.views || {};
         box,
         el('span', null, [
           el('strong', { text: role.label }),
-          el('small', { text: role.hint })
+          el('small', { text: pending ? 'Asked for. Waiting for our team to approve it.' : role.hint })
         ])
       ]);
     });

@@ -306,7 +306,10 @@ Havak.views = Havak.views || {};
         }).then(function (result) {
           btn.disabled = false;
           if (!result.ok) { showError(errBox, inputs, result); return; }
-          Havak.ui.toast('Welcome to Havak, ' + result.user.name.split(' ')[0]);
+          var first = result.user.name.split(' ')[0];
+          Havak.ui.toast(auth.isPending('reporter', result.user)
+            ? 'Welcome, ' + first + '. Reporting opens once our team approves it.'
+            : 'Welcome to Cleaner Armenia, ' + first);
           Havak.router.resume();
         });
       }

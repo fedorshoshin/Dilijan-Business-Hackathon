@@ -138,6 +138,10 @@ Havak.api = (function () {
       name: w.name,
       email: w.email,           /* absent on other people's profiles, by design */
       roles: w.roles || [],
+      /* Roles asked for and not yet approved (reporter needs a person to say
+         yes). Only /me and sign-in carry it, so absent stays null and the
+         cache's merge keeps what it knew rather than wiping it. */
+      pendingRoles: 'pending_roles' in w ? (w.pending_roles || []) : null,
       place: w.place || '',
       avatarKey: w.avatar_key || null,
       /* Signed, and good for six hours. Fine for a session; a stale one just
