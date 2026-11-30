@@ -231,6 +231,7 @@ Havak.api = (function () {
       amount: w.amount,
       target: w.target,
       targetTitle: w.target_title || null,
+      note: w.note || null,
       allocated: w.allocated || 0,
       remaining: w.remaining == null ? w.amount : w.remaining,
       /* what this money actually paid for — the honest donor dashboard */
@@ -520,9 +521,9 @@ Havak.api = (function () {
       });
     },
 
-    donate: function (amount, target) {
+    donate: function (amount, target, note) {
       return request('POST', '/donations', {
-        body: { amount: amount, target: target || 'general', client_id: uuid() }
+        body: { amount: amount, target: target || 'general', note: note || null, client_id: uuid() }
       }).then(donationFromWire);
     },
     donationsMine: function () {

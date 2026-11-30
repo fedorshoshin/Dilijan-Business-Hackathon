@@ -71,7 +71,7 @@ Havak.views = Havak.views || {};
        accounts still exist; they are logged into with a password like any other. */
 
     screen.appendChild(el('div.auth-wrap', null, [
-      brand('Report it, clean it, fund it — for Dilijan.'),
+      brand('Report it, clean it — for Dilijan.'),
       form,
       el('p.auth-swap', null, [
         'New here? ',
@@ -325,7 +325,7 @@ Havak.views = Havak.views || {};
     ]);
 
     screen.appendChild(el('div.auth-wrap', null, [
-      brand('One account. Report, clean, or fund — or all three.'),
+      brand('One account. Report, clean, or both.'),
       form,
       el('p.auth-swap', null, [
         'Already have an account? ',

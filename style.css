@@ -1682,6 +1682,7 @@ form .panel:first-child { margin-top: var(--s-4); }
   color: var(--green-dk);
   font-weight: 650;
 }
+.gift-note { margin-top: var(--s-2); font-style: italic; overflow-wrap: anywhere; }
 .give-pilot { margin-top: var(--s-4); margin-bottom: var(--s-4); }
 
 /* What one gift paid for: before and after, side by side, then the cleanup. */
@@ -1824,6 +1825,6 @@ form .panel:first-child { margin-top: var(--s-4); }
 .foot p a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 640px) {
-  .roles { grid-template-columns: repeat(3, 1fr); }
+  .roles { grid-template-columns: repeat(2, 1fr); }
   .install-ways { grid-template-columns: 1fr 1fr; }
 }

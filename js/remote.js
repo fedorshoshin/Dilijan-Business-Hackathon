@@ -231,7 +231,7 @@ Havak.remote = (function () {
     }
 
     if (kind === 'donations') {
-      return api.donate(record.amount, record.target).then(function (donation) {
+      return api.donate(record.amount, record.target, record.note).then(function (donation) {
         if (!donation.donorId && me) donation.donorId = me.id;
         upsert(cache.donations, donation);
         invalidate('donations', 'alloc');

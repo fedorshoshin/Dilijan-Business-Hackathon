@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cleaner Armenia — Dilijan</title>
-<meta name="description" content="Report polluted spots in Dilijan, clean them up and get paid, or fund the work and see exactly what your money paid for.">
+<meta name="description" content="Report polluted spots in Dilijan, or clean them up and get paid once the work is confirmed.">
 <meta name="theme-color" content="#1F6B4A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -41,8 +41,7 @@
       <p class="hero-am" lang="hy">Դարձնենք մեր տունը մաքուր</p>
       <p class="lead">
         Spot rubbish on the riverbank? Report it with a photo. A neighbour cleans
-        it and is paid from donations once you confirm the work. Every dram is
-        traced to the cleanup it paid for.
+        it, and Cleaner Armenia pays them as soon as you confirm the work.
       </p>
 
       <!-- Real numbers from the server, filled in by the script below. Hidden
@@ -50,7 +49,6 @@
       <dl class="hero-stats" id="stats" hidden>
         <div><dt id="statCleaned"></dt><dd>spots cleaned</dd></div>
         <div><dt id="statWaiting"></dt><dd>waiting for a cleaner</dd></div>
-        <div><dt id="statPaid"></dt><dd>AMD paid to cleaners</dd></div>
       </dl>
 
       <a class="btn btn-primary btn-lg land-cta" href="app.html">Open the app</a>
@@ -59,8 +57,8 @@
   </section>
 
   <section class="wrap land-section" aria-labelledby="rolesHeading">
-    <h2 id="rolesHeading">Three ways to help</h2>
-    <p class="sub">Pick one or all three. You can change it any time in the app.</p>
+    <h2 id="rolesHeading">Two ways to help</h2>
+    <p class="sub">Pick one or both. You can change it any time in the app.</p>
 
     <ul class="roles">
       <li class="role">
@@ -75,12 +73,6 @@
         <p>Pick a job near you, clean it, add an after photo. You are paid as soon
           as the reporter confirms.</p>
       </li>
-      <li class="role">
-        <svg class="role-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 11c0 5-8 10-8 10z"/></svg>
-        <h3>Fund the work</h3>
-        <p>Give to the pot or to one spot, and see exactly which cleanups your
-          money paid for, with before and after photos.</p>
-      </li>
     </ul>
   </section>
 
@@ -90,7 +82,7 @@
       <li><strong>Reported.</strong> Someone photographs a polluted spot and puts it on the map.</li>
       <li><strong>Taken on.</strong> A cleaner claims it, so nobody else turns up for the same job.</li>
       <li><strong>Cleaned.</strong> The cleaner adds a photo of the clean spot.</li>
-      <li><strong>Confirmed and paid.</strong> The reporter compares the photos and rates the work, and the cleaner is paid from donations.</li>
+      <li><strong>Confirmed and paid.</strong> The reporter compares the photos and rates the work, and Cleaner Armenia pays the cleaner.</li>
     </ol>
   </section>
 
@@ -137,7 +129,8 @@
   }).then(function (s) {
     document.getElementById('statCleaned').textContent = group(s.cleaned);
     document.getElementById('statWaiting').textContent = group(s.waiting);
-    document.getElementById('statPaid').textContent = group(s.paid);
+    /* s.paid is left out while donations are paused: it sums the donation
+       ledger, and the team now pays cleaners directly, so it would stay at 0. */
     document.getElementById('stats').hidden = false;
   }).catch(function () { /* stays hidden */ });
 })();

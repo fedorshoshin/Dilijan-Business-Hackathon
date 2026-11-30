@@ -219,7 +219,9 @@ Havak.views = Havak.views || {};
       effect.classList.toggle('is-back', sendBack);
       effect.textContent = sendBack
         ? 'Sends it back to ' + who + ' to finish. Nobody is paid until you confirm it clean.'
-        : 'Confirms the cleanup and pays ' + who + ' ' + ui.amd(report.payout) + ' from the pot.';
+        : auth.donationsOn
+          ? 'Confirms the cleanup and pays ' + who + ' ' + ui.amd(report.payout) + ' from the pot.'
+          : 'Confirms the cleanup. Cleaner Armenia then pays ' + who + ' ' + ui.amd(report.payout) + ' directly.';
       go.disabled = false;
       go.textContent = sendBack ? 'Send it back' : 'Confirm and pay';
     }
@@ -234,6 +236,9 @@ Havak.views = Havak.views || {};
         store.invalidate('alloc');
         if (res.disputed) {
           ui.toast('Sent back to ' + who + '.');
+        } else if (!auth.donationsOn) {
+          /* Paid by the team, not the pot: the server's shortfall is not owed by anyone. */
+          ui.toast('Confirmed. Cleaner Armenia will pay ' + who + ' ' + ui.amd(report.payout) + '.');
         } else if (res.shortfall > 0) {
           /* The pot ran short. Said as it is: the rest is owed, not lost. */
           ui.toast(ui.amd(report.payout - res.shortfall) + ' paid now, ' +
@@ -271,6 +276,9 @@ Havak.views = Havak.views || {};
   /* What a confirmed cleanup actually paid — read off the ledger, not the
      quoted price, because the two differ whenever the pot was short. */
   function paidLine(report) {
+    if (!auth.donationsOn) {
+      return el('p.next-paid', { text: 'Cleaner Armenia pays the cleaner ' + ui.amd(report.payout) + ' directly.' });
+    }
     var line = el('p.next-paid', { hidden: true });
     Havak.api.allocations(report.id).then(function (rows) {
       var paid = rows.reduce(function (n, a) { return n + a.amount; }, 0);

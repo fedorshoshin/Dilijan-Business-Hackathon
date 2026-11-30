@@ -74,6 +74,11 @@ Havak.views = Havak.views || {};
           });
         }));
 
+      var note = el('textarea', {
+        rows: '2', maxlength: '280',
+        placeholder: 'e.g. bags and gloves, or the river bank'
+      });
+
       var go = el('button.btn.btn-primary.btn-block.btn-lg', { type: 'button' });
 
       function choose(n, typed) {
@@ -101,7 +106,8 @@ Havak.views = Havak.views || {};
         go.textContent = 'Giving…';
         store.add('donations', {
           amount: amount,
-          target: target ? target.id : 'general'
+          target: target ? target.id : 'general',
+          note: note.value.trim() || null
         }).then(function () {
           ui.toast('Thank you. ' + ui.amd(amount) +
                    (target ? ' given to “' + target.title + '”.' : ' added to the pot.'));
@@ -153,7 +159,8 @@ Havak.views = Havak.views || {};
         el('section.panel', null, [
           el('div.panel-head', null, [ el('h2', { text: 'How much?' }) ]),
           chips,
-          el('label.field', null, [ el('span', { text: 'Or type an amount (AMD)' }), custom ])
+          el('label.field', null, [ el('span', { text: 'Or type an amount (AMD)' }), custom ]),
+          el('label.field', null, [ el('span', { text: 'What is it for? (optional)' }), note ])
         ]),
 
         el('div.notice.give-pilot', null, [
@@ -209,6 +216,7 @@ Havak.views = Havak.views || {};
     return el('li.rcard', null, [
       el('div.rcard-top', null, [ el('span.tag.tag-done', { text: where }) ]),
       el('h2.rcard-title', { text: ui.amd(d.amount) + ' · ' + day(d.createdAt) }),
+      d.note ? el('p.gift-note', { text: '“' + d.note + '”' }) : null,
       el('p.rcard-meta', { text: split }),
       d.bought.length
         ? el('ul.bought-list', { 'aria-label': 'Cleanups this paid for' }, d.bought.map(bought))

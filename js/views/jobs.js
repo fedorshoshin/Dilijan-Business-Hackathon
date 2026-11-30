@@ -296,7 +296,9 @@ Havak.views = Havak.views || {};
     screen.appendChild(el('div.wrap.pad', null, [
       el('div.panel-head', null, [
         el('h1', { text: 'Jobs' }),
-        el('p.sub', { text: 'Pick a spot, clean it, get paid from the pot.' })
+        el('p.sub', { text: auth.donationsOn
+          ? 'Pick a spot, clean it, get paid from the pot.'
+          : 'Pick a spot, clean it, get paid once the reporter confirms it.' })
       ]),
       tabs('board'),
       filterPanel(f, note, function () { saveFilters(f); draw(); }),
@@ -374,6 +376,14 @@ Havak.views = Havak.views || {};
       payments.forEach(function (p) {
         if (p.reportId) earnedFor[p.reportId] = (earnedFor[p.reportId] || 0) + p.amount;
       });
+      /* With donations paused the team pays each confirmed job's price
+         directly, so that price is what was earned; the ledger stays empty. */
+      if (!auth.donationsOn) {
+        earned = 0; earnedFor = {}; owed = 0;
+        jobs.forEach(function (j) {
+          if (j.status === 'confirmed') { earned += j.payout; earnedFor[j.id] = j.payout; }
+        });
+      }
 
       var ORDER = { claimed: 0, cleaned: 1, confirmed: 2, open: 3 };
       jobs.sort(function (a, b) {

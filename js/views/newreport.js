@@ -319,7 +319,9 @@ Havak.views = Havak.views || {};
       payoutParts,
       useSuggested,
       el('p.payout-note', {
-        text: 'Paid to whoever cleans it, out of donations, once you confirm it is done.'
+        text: Havak.auth.donationsOn
+          ? 'Paid to whoever cleans it, out of donations, once you confirm it is done.'
+          : 'Cleaner Armenia pays whoever cleans it, once you confirm it is done.'
       })
     ]);
 

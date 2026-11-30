@@ -23,11 +23,22 @@ Havak.auth = (function () {
   var store = Havak.store;
   var api = Havak.api;
 
+  /* Donations are paused (2026-11-30): funding is moving to business partners.
+     The whole flow stays in the code; set this to true to bring it back. While
+     it is false the donor role is neither offered nor honoured, so the Give tab,
+     its routes, "Fund this cleanup" and the Donated figure all disappear through
+     the one hasRole() check they share. Accounts keep the role in the database. */
+  var DONATIONS_ON = false;
+
   var ROLES = [
     { key: 'reporter', label: 'Report polluted spots', hint: 'You find them and photograph them' },
     { key: 'cleaner',  label: 'Clean them up',         hint: 'You claim jobs and get paid for them' },
     { key: 'donor',    label: 'Fund the work',         hint: 'You pay for cleanups and see where it went' }
-  ];
+  ].filter(function (role) { return DONATIONS_ON || role.key !== 'donor'; });
+
+  function offered(role) {
+    return ROLES.some(function (def) { return def.key === role; });
+  }
 
   /* The signed-in user, cached in memory. Kept synchronous on purpose: the
      route guard and the tab bar read it on every single render, and awaiting
@@ -66,9 +77,7 @@ Havak.auth = (function () {
     var name = String(input.name || '').trim();
     var email = normaliseEmail(input.email);
     var pass = String(input.pass || '');
-    var roles = (input.roles || []).filter(function (r) {
-      return ROLES.some(function (def) { return def.key === r; });
-    });
+    var roles = (input.roles || []).filter(offered);
 
     if (name.length < 2) {
       return Promise.resolve({ ok: false, field: 'name', message: 'Please enter your name.' });
@@ -200,7 +209,7 @@ Havak.auth = (function () {
   /* ---------- roles ---------- */
   function hasRole(role, user) {
     var u = user || me;
-    return !!u && (u.roles || []).indexOf(role) !== -1;
+    return !!u && offered(role) && (u.roles || []).indexOf(role) !== -1;
   }
 
   /* Resolves false when it would remove the last role — an account with no
@@ -212,7 +221,8 @@ Havak.auth = (function () {
 
     if (on && at === -1) roles.push(role);
     if (!on && at !== -1) {
-      if (roles.length === 1) return Promise.resolve(false);
+      /* count only roles the app offers: a paused donor role opens no tab */
+      if (roles.filter(offered).length === 1) return Promise.resolve(false);
       roles.splice(at, 1);
     }
     return store.update('users', me.id, { roles: roles }).then(function (user) {
@@ -249,6 +259,7 @@ Havak.auth = (function () {
 
   return {
     ROLES: ROLES,
+    donationsOn: DONATIONS_ON,
     init: init,
     current: current,
     signedIn: signedIn,

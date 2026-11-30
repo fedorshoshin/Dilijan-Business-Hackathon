@@ -16,8 +16,14 @@ Havak.views = Havak.views || {};
     return Promise.all([
       store.where('reports',   function (r) { return r.reporterId === user.id; }),
       store.where('claims',    function (c) { return c.cleanerId === user.id; }),
-      store.where('alloc',     function (a) { return a.cleanerId === user.id; }),
-      store.where('donations', function (d) { return d.donorId === user.id; })
+      /* donations paused: the team pays a confirmed job's price, so count those */
+      auth.donationsOn
+        ? store.where('alloc', function (a) { return a.cleanerId === user.id; })
+        : store.where('myjobs', function (j) { return j.status === 'confirmed'; })
+            .then(function (jobs) { return jobs.map(function (j) { return { amount: j.payout }; }); }),
+      auth.hasRole('donor', user)
+        ? store.where('donations', function (d) { return d.donorId === user.id; })
+        : []
     ]).then(function (r) {
       var sum = function (rows, key) {
         return rows.reduce(function (n, row) { return n + row[key]; }, 0);
@@ -216,7 +222,7 @@ Havak.views = Havak.views || {};
          button against a shared database would destroy other people's reports,
          and no single phone should be able to do that. */
       el('p.notice.notice-plain', {
-        text: 'Your reports and donations are saved on the Cleaner Armenia server, so they ' +
+        text: 'Your reports and cleanups are saved on the Cleaner Armenia server, so they ' +
               'follow you to any phone you sign in on. Other people using Cleaner Armenia ' +
               'can see your name and what you report.'
       })
