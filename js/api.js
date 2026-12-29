@@ -22,7 +22,7 @@ Havak.api = (function () {
   /* The deployed API. Its hostname embeds the server's IP address (nip.io), so
      if that IP ever changes this string, the nginx server_name and the server's
      ALLOWED_ORIGINS all have to change together — see server/deploy/README.md. */
-  var BASE = 'https://130.51.22.253.nip.io:8443';
+  var BASE = 'https://130.51.23.66.nip.io:8443';
 
   /* The session token. localStorage rather than a cookie because the API is on
      a different origin and authenticates with a Bearer header (the server sets
